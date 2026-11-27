@@ -207,7 +207,7 @@ export default function InvitationCard({
       id={isPrintable ? "printable-invitation" : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="@container invitation-card w-full max-w-[780px] mx-auto my-0.5 relative overflow-hidden text-slate-800 card-paper-texture shadow-2xl select-none"
+      className="@container invitation-card w-full max-w-[672px] mx-auto my-0.5 relative overflow-hidden text-slate-800 card-paper-texture shadow-2xl select-none"
       style={{
         "--card-paper-top": letterPalette.paperTop,
         "--card-paper-mid": letterPalette.paperMid,
