@@ -93,7 +93,7 @@ export default function InvitationCard({
       : {};
   const formatVietnameseDate = (dateStr) => {
     if (!dateStr || dateStr === "Đang cập nhật")
-      return "Thứ Bảy, 26/12/2026";
+      return "Chủ Nhật, 27/12/2026";
     const cleanDateStr = dateStr.replace(/\s*\(dự kiến\)/gi, "").trim();
     try {
       const dateObj = new Date(cleanDateStr);
@@ -126,13 +126,13 @@ export default function InvitationCard({
     const details = encodeURIComponent(
       `Trân trọng kính mời ${guestName || "quý khách"} đến tham dự và chia vui cùng ${config.gradName} trong Lễ Tốt Nghiệp Ngành ${config.major}.\n\n` +
         `📌 Địa điểm: ${config.hall} - ${config.address}\n` +
-        `🕒 Giờ khai mạc: ${config.time || "16:30"}\n\n` +
+        `🕒 Giờ khai mạc: ${config.time || "15:00"}\n\n` +
         `Lời chúc: "${config.invitationText || ""}"`,
     );
     const location = encodeURIComponent(`${config.hall}, ${config.address}`);
 
-    let startDateStr = "20261226T163000";
-    let endDateStr = "20261226T193000";
+    let startDateStr = "20261227T150000";
+    let endDateStr = "20261227T180000";
 
     const cleanDateStr = (config.date || "")
       .replace(/\s*\(dự kiến\)/gi, "")
@@ -144,8 +144,8 @@ export default function InvitationCard({
         const mm = String(d.getMonth() + 1).padStart(2, "0");
         const dd = String(d.getDate()).padStart(2, "0");
 
-        let timeHour = "16";
-        let timeMin = "30";
+        let timeHour = "15";
+        let timeMin = "00";
         if (config.time && config.time.includes(":")) {
           const parts = config.time.split(":");
           timeHour = parts[0].padStart(2, "0");
@@ -405,7 +405,7 @@ export default function InvitationCard({
                       Giờ Khai Mạc
                     </p>
                     <p className="text-[11.5px] sm:text-xs font-extrabold text-[#002d62] mt-0.5 leading-snug">
-                      {config.time || "16:30"}
+                      {config.time || "15:00"}
                       {isExpectedTime && (
                         <span className="text-[10.5px] text-amber-700 font-semibold italic whitespace-nowrap ml-1">
                           (dự kiến)
