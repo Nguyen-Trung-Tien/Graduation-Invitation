@@ -7,9 +7,9 @@ export const INVITATION_DEFAULTS = {
     degree: "Cử nhân",
     major: "Công nghệ Thông tin",
     date: "2026-12-27",
-    isExpectedDate: true,
+    isExpectedDate: false,
     time: "15:00",
-    isExpectedTime: true,
+    isExpectedTime: false,
     hall: "Cơ sở chính (Cơ sở 1)",
     address: "Số 2 Võ Oanh, Thạnh Mỹ Tây, Hồ Chí Minh",
     invitationText:

@@ -163,8 +163,8 @@ export default function InvitationCard({
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}&dates=${startDateStr}/${endDateStr}`;
   };
 
-  const isExpectedDate = config.isExpectedDate !== false;
-  const isExpectedTime = config.isExpectedTime !== false;
+  const isExpectedDate = Boolean(config.isExpectedDate);
+  const isExpectedTime = Boolean(config.isExpectedTime);
 
   const [tilt, setTilt] = useState({
     x: 0,
