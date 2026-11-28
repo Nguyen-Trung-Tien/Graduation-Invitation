@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X, Printer, Info, Edit3, Eye, Download } from "lucide-react";
 import { toPng, toJpeg } from "html-to-image";
 import InvitationCard from "./InvitationCard";
@@ -96,6 +97,7 @@ export default function ExportModal({
       const options = {
         pixelRatio: 3,
         cacheBust: true,
+        skipAutoScale: true,
         style: {
           margin: "0",
           boxShadow: "none",
@@ -138,7 +140,7 @@ export default function ExportModal({
       closedby="any"
       aria-labelledby="export-modal-title"
       onClose={handleDialogClose}
-      className="export-dialog"
+      className="export-dialog no-print"
     >
       <div className="w-full bg-[#FFFDF7] border border-[#B38728]/35 rounded-2xl shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden">
         {/* Header */}
@@ -404,22 +406,26 @@ export default function ExportModal({
         </footer>
       </div>
 
-      {/* Off-screen high-res invitation container for export */}
-      {isOpen && (
-        <div
-          className="fixed -left-[9999px] -top-[9999px] pointer-events-none"
-          style={{ width: "672px" }}
-        >
-          <div ref={cardRef}>
-            <InvitationCard
-              config={config}
-              guestName={guestName}
-              hideCalendar={true}
-              bgTheme={bgTheme}
-            />
-          </div>
-        </div>
-      )}
+      {/* Off-screen high-res invitation container for export (portaled to body to avoid dialog transform/clipping) */}
+      {isOpen &&
+        createPortal(
+          <div
+            className="no-print fixed -left-[9999px] top-0 pointer-events-none"
+            style={{ width: "672px" }}
+            aria-hidden="true"
+          >
+            <div ref={cardRef}>
+              <InvitationCard
+                config={config}
+                guestName={guestName}
+                hideCalendar={true}
+                isExport={true}
+                bgTheme={bgTheme}
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
     </dialog>
   );
 }

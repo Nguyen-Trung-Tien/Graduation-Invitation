@@ -77,6 +77,7 @@ export default function InvitationCard({
   guestName,
   isPrintable,
   hideCalendar = false,
+  isExport = false,
   bgTheme = "uth-campus",
 }) {
   const letterPalette = getLetterPalette(bgTheme);
@@ -217,18 +218,24 @@ export default function InvitationCard({
         "--card-accent-mid": letterPalette.accentMid,
         borderRadius: "1.35rem",
         border: "1.5px solid rgba(179, 135, 40, 0.42)",
-        boxShadow: tilt.isHovered
-          ? "0 0 0 1px rgba(179, 135, 40, 0.3), 0 24px 50px rgba(0, 29, 66, 0.25), 0 8px 20px rgba(179, 135, 40, 0.18)"
-          : "0 0 0 1px rgba(179, 135, 40, 0.18), 0 14px 36px rgba(0, 29, 66, 0.18), 0 4px 12px rgba(179, 135, 40, 0.12)",
-        transform: tilt.isHovered
-          ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.01, 1.01, 1.01)`
-          : "translateZ(0)",
-        transition: tilt.isHovered
-          ? "transform 0.1s ease-out"
-          : "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
+        boxShadow: isExport
+          ? "none"
+          : tilt.isHovered
+            ? "0 0 0 1px rgba(179, 135, 40, 0.3), 0 24px 50px rgba(0, 29, 66, 0.25), 0 8px 20px rgba(179, 135, 40, 0.18)"
+            : "0 0 0 1px rgba(179, 135, 40, 0.18), 0 14px 36px rgba(0, 29, 66, 0.18), 0 4px 12px rgba(179, 135, 40, 0.12)",
+        transform: isExport
+          ? "none"
+          : tilt.isHovered
+            ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.01, 1.01, 1.01)`
+            : "translateZ(0)",
+        transition: isExport
+          ? "none"
+          : tilt.isHovered
+            ? "transform 0.1s ease-out"
+            : "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
         padding: "var(--card-pad-y) var(--card-pad-x)",
         isolation: "isolate",
-        contain: "layout paint",
+        ...(isExport ? {} : { contain: "layout paint" }),
       }}
     >
       {/* 2026 Minimalist Corner Ticks */}
@@ -252,16 +259,24 @@ export default function InvitationCard({
         </p>
 
         <h1
-          id={!hideCalendar ? "invitation-main-heading" : undefined}
-          tabIndex={!hideCalendar ? -1 : undefined}
-          className="text-[clamp(0.95rem,0.72rem+1.35cqi,1.375rem)] font-serif font-black uppercase tracking-[0.02em] @[480px]:tracking-wide leading-snug mt-1 @[480px]:mt-2 py-0.5 text-glow drop-shadow-xs inline-block bg-clip-text text-transparent foil-shimmer-text outline-none text-balance"
-          style={{
-            backgroundImage: `linear-gradient(135deg, ${letterPalette.accentDark} 0%, ${letterPalette.accentMid} 35%, ${letterPalette.gold} 50%, ${letterPalette.accentMid} 65%, ${letterPalette.accentDark} 100%)`,
-            backgroundSize: "200% auto",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
+          id={!hideCalendar && !isExport ? "invitation-main-heading" : undefined}
+          tabIndex={!hideCalendar && !isExport ? -1 : undefined}
+          className={`text-[clamp(0.95rem,0.72rem+1.35cqi,1.375rem)] font-serif font-black uppercase tracking-[0.02em] @[480px]:tracking-wide leading-snug mt-1 @[480px]:mt-2 py-0.5 inline-block outline-none text-balance ${
+            isExport
+              ? ""
+              : "text-glow drop-shadow-xs bg-clip-text text-transparent foil-shimmer-text"
+          }`}
+          style={
+            isExport
+              ? { color: letterPalette.accentDark }
+              : {
+                  backgroundImage: `linear-gradient(135deg, ${letterPalette.accentDark} 0%, ${letterPalette.accentMid} 35%, ${letterPalette.gold} 50%, ${letterPalette.accentMid} 65%, ${letterPalette.accentDark} 100%)`,
+                  backgroundSize: "200% auto",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }
+          }
         >
           Thư Mời Dự Lễ Tốt Nghiệp
         </h1>
@@ -353,7 +368,7 @@ export default function InvitationCard({
         {...revealProps(0.3)}
         className="my-0.5 @[480px]:my-1 relative z-10"
       >
-        <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[580px]:grid-cols-[1fr_1fr_auto] gap-1.5 @[480px]:gap-2 rounded-2xl overflow-hidden p-1 @[480px]:p-2 bento-card-surface">
+        <div className="qr-print-grid grid grid-cols-1 @[480px]:grid-cols-2 @[580px]:grid-cols-[1fr_1fr_auto] gap-1.5 @[480px]:gap-2 rounded-2xl overflow-hidden p-1 @[480px]:p-2 bento-card-surface">
           {/* TIME CARD */}
           <div className="min-w-0 p-2 @[480px]:p-3 rounded-xl bento-tile flex flex-col justify-between">
             <div>
@@ -459,10 +474,10 @@ export default function InvitationCard({
 
           {/* QR MAP PASS CARD */}
           <div
-            className={`min-w-0 @[480px]:col-span-2 @[580px]:col-span-1 py-1.5 px-2.5 @[480px]:py-2.5 @[480px]:px-3 @[580px]:p-3 rounded-xl bg-gradient-to-br ${letterPalette.qrGradient} border border-[#b38728]/55 text-white flex flex-row @[580px]:flex-col items-center justify-between @[580px]:justify-center gap-2 @[580px]:gap-2 shadow-[0_8px_20px_rgba(0,29,66,0.24),inset_0_1px_0_rgba(255,255,255,0.16)] @[580px]:w-32`}
+            className={`qr-print-card min-w-0 @[480px]:col-span-2 @[580px]:col-span-1 py-1.5 px-2.5 @[480px]:py-2.5 @[480px]:px-3 @[580px]:p-3 rounded-xl bg-gradient-to-br ${letterPalette.qrGradient} border border-[#b38728]/55 text-white flex flex-row @[580px]:flex-col items-center justify-between @[580px]:justify-center gap-2 @[580px]:gap-2 shadow-[0_8px_20px_rgba(0,29,66,0.24),inset_0_1px_0_rgba(255,255,255,0.16)] @[580px]:w-32`}
           >
-            {/* QR Code: Hidden when card container < 580px, Visible on Tablet/Desktop & 672px Export */}
-            <div className="hidden @[580px]:flex items-center justify-center relative p-1.5 bg-white rounded-md border border-[#b38728]/45 shrink-0 shadow-xs">
+            {/* QR Code: Hidden when card container < 580px, Visible on Tablet/Desktop, Print & 672px Export */}
+            <div className="qr-print-box hidden @[580px]:flex items-center justify-center relative p-1.5 bg-white rounded-md border border-[#b38728]/45 shrink-0 shadow-xs">
               <span aria-hidden="true" className="no-print print:hidden absolute -top-0.5 -left-0.5 w-2 h-2 border-t-2 border-l-2 border-[#f3e5ab] rounded-tl-[2px]" />
               <span aria-hidden="true" className="no-print print:hidden absolute -top-0.5 -right-0.5 w-2 h-2 border-t-2 border-r-2 border-[#f3e5ab] rounded-tr-[2px]" />
               <span aria-hidden="true" className="no-print print:hidden absolute -bottom-0.5 -left-0.5 w-2 h-2 border-b-2 border-l-2 border-[#f3e5ab] rounded-bl-[2px]" />
@@ -481,15 +496,17 @@ export default function InvitationCard({
               <span className="text-[10px] @[580px]:text-[9.5px] uppercase tracking-wider font-extrabold text-[#f3e5ab] text-left @[580px]:text-center">
                 Bản Đồ GPS
               </span>
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="touch-hit no-print print:hidden inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[11px] font-extrabold text-[#001d42] bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728] hover:brightness-110 sm:hover:-translate-y-0.5 rounded-lg transition-all duration-200 cursor-pointer uppercase tracking-wider no-underline shadow-xs font-sans whitespace-nowrap active:scale-95 shrink-0"
-              >
-                <span>Chỉ Đường</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              {!hideCalendar && !isExport && (
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="touch-hit no-print print:hidden inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[11px] font-extrabold text-[#001d42] bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728] hover:brightness-110 sm:hover:-translate-y-0.5 rounded-lg transition-all duration-200 cursor-pointer uppercase tracking-wider no-underline shadow-xs font-sans whitespace-nowrap active:scale-95 shrink-0"
+                >
+                  <span>Chỉ Đường</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>
